@@ -182,8 +182,56 @@ def pdf_to_txt(src: str | Path) -> list[Path]:
     return [out]
 
 
+def _page_tables(page) -> list[tuple[tuple, tuple]]:
+    """Tables drawn with lines, as (box, (rows of text, column widths in points)). A single box around text is not a table."""
+    try:
+        found = page.find_tables().tables
+    except (ImportError, AttributeError):
+        raise
+    except Exception:  # a page it can't read keeps its text, without the table
+        return []
+    out = []
+    for t in found:
+        rows = [[" ".join((c or "").split()) for c in row] for row in t.extract()]
+        if len(rows) > 1 and len(rows[0]) > 1 and sum(bool(c) for r in rows for c in r) > 2:
+            x = sorted({round(c[0]) for r in t.rows for c in r.cells if c} | {round(t.bbox[2])})
+            wide = [b - a for a, b in zip(x, x[1:])]
+            out.append((tuple(t.bbox), (rows, wide if len(wide) == len(rows[0]) else None)))
+    return out
+
+
+def _columns(band: list[tuple], x: float) -> list[tuple]:
+    """Left side, then right side, if both are prose. Short pieces side by side are a form (label, value) and stay put."""
+    left, right = [i for i in band if i[0][2] <= x], [i for i in band if i[0][0] >= x]
+    prose = all(s and sum(len(i[2][0]) for i in s if i[1] == "text") / len(s) >= 80 for s in (left, right))
+    return left + right if prose else band
+
+
+def _reading_order(items: list[tuple]) -> list[tuple]:
+    """Top to bottom, with two columns read one after the other between things that run across the page.
+    An item is (box, kind, data)."""
+    items = sorted(items, key=lambda i: (i[0][1], i[0][0]))
+    if len(items) < 3:
+        return items
+    lo, hi = min(i[0][0] for i in items), max(i[0][2] for i in items)
+    best, moved = items, 0
+    for x in {i[0][2] + 1 for i in items if lo + (hi - lo) * 0.25 < i[0][2] < lo + (hi - lo) * 0.75}:
+        out, band, n = [], [], 0
+        for i in items + [((lo, 0, hi, 0), "end", None)]:
+            if i[0][2] <= x or i[0][0] >= x:
+                band.append(i)
+                continue
+            cols = _columns(band, x)
+            n += len(band) if cols is not band else 0
+            out += cols + [i]
+            band = []
+        if n > moved:
+            best, moved = out[:-1], n
+    return best
+
+
 def pdf_to_docx(src: str | Path) -> list[Path]:
-    """Text blocks become paragraphs, embedded images are kept, one Word page per PDF page."""
+    """Text blocks become paragraphs, tables and embedded images are kept, one Word page per PDF page."""
     from docx import Document
     from docx.enum.text import WD_BREAK
     from docx.shared import Inches
@@ -193,27 +241,41 @@ def pdf_to_docx(src: str | Path) -> list[Path]:
         for pno, page in enumerate(doc):
             if pno:
                 d.add_paragraph().add_run().add_break(WD_BREAK.PAGE)
-            items = []
+            tables = _page_tables(page)
+            items = [(box, "table", t) for box, t in tables]
+            inside = lambda b: any(x0 <= (b[0] + b[2]) / 2 <= x1 and y0 <= (b[1] + b[3]) / 2 <= y1
+                                   for (x0, y0, x1, y1), _ in tables)
             for b in page.get_text("dict")["blocks"]:
-                y = b["bbox"][1]
+                box = tuple(b["bbox"])
                 if b.get("type") == 0:
                     lines = []
                     size = 11.0
                     bold = False
                     for ln in b["lines"]:
                         spans = ln["spans"]
+                        if tables and inside(ln["bbox"]):
+                            continue
                         if spans:
                             size = max(size, max(s["size"] for s in spans)) if not lines else size
                             bold = bold or any("Bold" in s["font"] for s in spans)
                         lines.append("".join(s["text"] for s in spans))
                     txt = " ".join(l.strip() for l in lines).strip()
                     if txt:
-                        items.append((y, "text", (txt, size, bold)))
+                        items.append((box, "text", (txt, size, bold)))
                 elif b.get("type") == 1 and b.get("image"):
-                    items.append((y, "img", (b["image"], b["bbox"])))
-            items.sort(key=lambda t: t[0])
-            for _, kind, data in items:
-                if kind == "text":
+                    items.append((box, "img", (b["image"], box)))
+            for _, kind, data in _reading_order(items):
+                if kind == "table":
+                    rows, wide = data
+                    t = d.add_table(rows=len(rows), cols=len(rows[0]), style="Table Grid")
+                    fit = min(1.0, 432 / sum(wide)) / 72 if wide else 0   # 6 inches fit between Word's margins
+                    for cells, row in zip(t.rows, rows):
+                        for c, (cell, text) in enumerate(zip(cells.cells, row)):
+                            cell.text = text
+                            if wide:
+                                cell.width = Inches(wide[c] * fit)
+                    d.add_paragraph()
+                elif kind == "text":
                     txt, size, bold = data
                     if size >= 16:
                         d.add_heading(txt, level=1 if size >= 20 else 2)

@@ -515,6 +515,16 @@ def selftest() -> int:
             (Path(d) / "n.txt").write_text("hello")
             docx = convert.convert(Path(d) / "n.txt", "text", "DOCX")[0]
             convert.convert(docx, "docx", "TXT")
+            with convert.fitz.open() as doc:  # the table finder is a separate part of the PDF library
+                page = doc.new_page()
+                for r in range(3):
+                    for c in range(2):
+                        page.draw_rect(convert.fitz.Rect(50 + c * 90, 50 + r * 30, 140 + c * 90, 80 + r * 30))
+                        page.insert_text((55 + c * 90, 70 + r * 30), f"cell {r}{c}")
+                doc.save(Path(d) / "table.pdf")
+            from docx import Document
+            if len(Document(convert.convert(Path(d) / "table.pdf", "pdf", "DOCX")[0]).tables) != 1:
+                raise RuntimeError("PDF to Word lost a table")
             imaging.add_background(convert.open_image(src), imaging.Background())
             imaging.compress_pdf(pdf)
             imaging.protect_pdf(pdf, "pw")

@@ -352,7 +352,7 @@ jobs:
           make_latest: true
           body: |
             **New:** scans saved with 16 bits per pixel (many scanners, Lightroom) keep their greys. Before, the converted picture came out white.
-            CSV files also convert to JSON and YAML, and Crop has a 2:3 shape. Text files saved the old Windows way (for example from Excel) keep letters like é.
+            CSV files also convert to JSON and YAML, and Crop has a 2:3 shape. Text files saved the old Windows way (for example from Excel) keep letters like é. PDF to Word keeps tables that have lines, and reads two columns one after the other.
 
             **Windows**
             - **DragShift-Setup.exe** — recommended. Per-user install (no admin), Start menu, start with Windows, right-click "DragShift…" and Send To.
