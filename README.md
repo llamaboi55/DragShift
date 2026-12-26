@@ -74,6 +74,12 @@ You can also right-click a file → **DragShift…**, use **Send to → DragShif
 
 **Settings** (tray menu): trigger key (Shift, Ctrl or Alt), where results go (next to the original or a `DragShift` subfolder), JPG/WebP quality, PDF → image resolution, and start at login.
 
+## More free apps from the same maker
+
+- [**Atoll**](https://github.com/llamaboi55/atoll): a small island at the top of your desktop with a clock, weather, to-dos, a focus timer and clipboard history. Windows, Mac and Linux.
+- [**Sundial**](https://github.com/llamaboi55/sundial): a private time tracker that shows where your day went. Windows, Mac and Linux.
+- [**Tidepool**](https://github.com/llamaboi55/tidepool): a calm new tab page without ads or an account.
+
 ## The look
 
 The menu, notifications and windows use real **liquid-glass** rendering. DragShift captures the screen behind each surface and refracts it through the shape. A curved edge bends light, R, G and B bend by slightly different amounts (which gives the rainbow fringe), a highlight runs along the rim facing the light, and the tint adapts to what's behind it so text stays readable. The menu renders on a background thread while it pops in, so it still opens instantly.
