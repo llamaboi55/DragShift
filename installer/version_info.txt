@@ -5,11 +5,11 @@ VSVersionInfo(
     StringFileInfo([StringTable('040904B0', [
       StringStruct('CompanyName', 'DragShift'),
       StringStruct('FileDescription', 'DragShift — Shift+drag file converter'),
-      StringStruct('FileVersion', '1.1.0'),
+      StringStruct('FileVersion', '1.1.1'),
       StringStruct('InternalName', 'DragShift'),
       StringStruct('OriginalFilename', 'DragShift.exe'),
       StringStruct('ProductName', 'DragShift'),
-      StringStruct('ProductVersion', '1.1.0')])]),
+      StringStruct('ProductVersion', '1.1.1')])]),
     VarFileInfo([VarStruct('Translation', [1033, 1200])])
   ]
 )

@@ -86,13 +86,13 @@ Every push runs these jobs on GitHub's Windows, Mac and Linux machines:
 
 ## Support
 
-DragShift is free. If it saves you time, you can leave a tip on Cash App: [**$AtikaKadesha**](https://cash.app/$AtikaKadesha). Thank you!
+DragShift is free. If it saves you time, you can leave a tip on Cash App: [**$AtikaKadesha**](https://cash.app/$AtikaKadesha). Cash App only works in the US. From anywhere else, you can tip once or monthly by card through [**GitHub Sponsors**](https://github.com/sponsors/llamaboi55). Thank you!
 
 <img src="docs/tip-cashapp.png" alt="Cash App QR code for $AtikaKadesha" width="220">
 
 ## License
 
-[MIT](LICENSE): free to use, modify and share.
+DragShift's own code is [MIT](LICENSE): free to use, modify and share. The downloads include PyMuPDF, which is licensed under the GNU AGPL v3, so the packaged app as a whole is offered under the AGPL v3. The full source code is in this repository.
 
 ## Run from source
 

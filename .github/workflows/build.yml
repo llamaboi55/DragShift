@@ -328,14 +328,31 @@ jobs:
 
       - run: ls -la out
 
-      - name: Publish download (latest)
-        if: github.ref == 'refs/heads/main'
+      # Every version gets its own release. Replacing the files of an old one would set its
+      # download count back to zero. No new version number = nothing is published.
+      - uses: actions/checkout@v4
+        with:
+          path: src
+      - id: v
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V=$(sed -n 's/^__version__ = "\(.*\)"/\1/p' src/dragshift/__init__.py)
+          test -n "$V"
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+          if gh release view "v$V" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then echo "new=no" >> "$GITHUB_OUTPUT"; else echo "new=yes" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Publish download (new version)
+        if: github.ref == 'refs/heads/main' && steps.v.outputs.new == 'yes'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: latest
-          name: DragShift (latest build)
+          tag_name: v${{ steps.v.outputs.version }}
+          target_commitish: ${{ github.sha }}
+          name: DragShift ${{ steps.v.outputs.version }}
           make_latest: true
           body: |
+            **New:** scans saved with 16 bits per pixel (many scanners, Lightroom) keep their greys. Before, the converted picture came out white.
+
             **Windows**
             - **DragShift-Setup.exe** — recommended. Per-user install (no admin), Start menu, start with Windows, right-click "DragShift…" and Send To.
             - **DragShift.exe** — portable.
@@ -353,7 +370,7 @@ jobs:
             **Linux** (Debian 12+, Ubuntu 23.04+, Mint, MX… on X11 desktops such as XFCE, MATE, Cinnamon):
             - **DragShift-linux-amd64.deb** — install with `sudo apt install ./DragShift-linux-amd64.deb`, then open DragShift from the app menu. Works with or without a compositor.
 
-            Enjoying DragShift? Tips are welcome: [Cash App $AtikaKadesha](https://cash.app/$AtikaKadesha) ♥
+            Enjoying DragShift? Tips are welcome: [Cash App $AtikaKadesha](https://cash.app/$AtikaKadesha) (US) or [GitHub Sponsors](https://github.com/sponsors/llamaboi55) (by card) ♥
 
             Built automatically from commit ${{ github.sha }}.
           files: out/*
