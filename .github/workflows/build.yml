@@ -318,7 +318,8 @@ jobs:
 
   publish:
     needs: [windows, macos, linux]
-    if: always() && github.event_name == 'push' && needs.windows.result == 'success'
+    # Only when all three systems built. The README buttons point at the newest release: one without the Mac files would break them.
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
@@ -326,7 +327,9 @@ jobs:
           path: out
           merge-multiple: true
 
-      - run: ls -la out
+      - run: |
+          ls -la out
+          for f in DragShift-Setup.exe DragShift.exe DragShift-mac-apple-silicon.dmg DragShift-mac-intel.dmg DragShift-linux-amd64.deb; do test -s "out/$f" || { echo "Missing: $f"; exit 1; }; done
 
       # Every version gets its own release. Replacing the files of an old one would set its
       # download count back to zero. No new version number = nothing is published.
