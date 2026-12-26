@@ -1,10 +1,16 @@
 # DragShift: free file converter for Windows, Mac and Linux
 
-Start dragging a file, press **Shift**, and drop it on the menu. HEIC to JPG, WebP to PNG, PDF to Word, Word to PDF, images to PDF. It also compresses, resizes, crops, merges and splits.
+For anyone stuck with a file that won't open or won't upload: drag it, press **Shift**, drop it on the menu, and the right version is saved next to it.
+
+HEIC to JPG, WebP to PNG, PDF to Word, Word to PDF, images to PDF. It also compresses, resizes, crops, merges and splits.
 
 **[Download for Windows](https://github.com/llamaboi55/DragShift/releases/latest/download/DragShift-Setup.exe)** · **[Mac](#mac)** · **[Linux](https://github.com/llamaboi55/DragShift/releases/latest/download/DragShift-linux-amd64.deb)** · [all files](../../releases/latest)
 
 Free and open source. No account. Your files are converted on your own computer and never uploaded.
+
+![A photo is dragged out of its folder, the menu opens, it is dropped on WEBP, and Sunset.webp appears next to Sunset.jpg](docs/demo.gif)
+
+Recorded in Windows. The waiting is cut out.
 
 ![DragShift: the menu that opens when you press Shift while dragging a file](docs/preview.png)
 
