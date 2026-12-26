@@ -34,14 +34,33 @@ NO_ALPHA = {"JPG", "PDF", "BMP"}
 
 
 # ---------------------------------------------------------------- images
+def screen_mode(im: Image.Image) -> Image.Image:
+    """Any picture as L, RGB or RGBA. Pillow cuts 16-bit and float greys off at 255, which turns
+    a scan completely white, so those are scaled down first."""
+    if im.mode in ("RGB", "RGBA", "L"):
+        return im
+    if im.mode in ("P", "LA", "PA"):
+        return im.convert("RGBA")
+    if im.mode.startswith("I") or im.mode == "F":
+        import numpy as np
+        a = np.nan_to_num(np.asarray(im).astype(np.float64), posinf=0, neginf=0)
+        low, high = min(0.0, float(a.min())), float(a.max())
+        if im.mode.startswith("I;16"):
+            top = 65535.0
+        elif im.mode == "F" and high <= 1:
+            top = 1.0
+        else:  # no fixed white point: 8-bit values, then 16-bit values, then the brightest pixel
+            top = next((t for t in (255.0, 65535.0) if high <= t), high)
+        a = (a - low) * 255 / ((top - low) or 1)
+        return Image.fromarray(a.round().clip(0, 255).astype(np.uint8))
+    return im.convert("RGB")
+
+
 def open_image(path: str | Path) -> Image.Image:
     im = Image.open(path)
     im.seek(0)
     im = ImageOps.exif_transpose(im)  # honour camera rotation
-    if im.mode in ("P", "LA", "PA"):
-        im = im.convert("RGBA")
-    elif im.mode not in ("RGB", "RGBA", "L"):
-        im = im.convert("RGB")
+    im = screen_mode(im)
     return im
 
 
@@ -52,10 +71,7 @@ def open_preview(path: str | Path, max_side: int = 1400) -> Image.Image:
     if im.format == "JPEG":
         im.draft("RGB", (max_side, max_side))
     im = ImageOps.exif_transpose(im)
-    if im.mode in ("P", "LA", "PA"):
-        im = im.convert("RGBA")
-    elif im.mode not in ("RGB", "RGBA", "L"):
-        im = im.convert("RGB")
+    im = screen_mode(im)
     if max(im.size) > max_side:
         im.thumbnail((max_side, max_side), Image.LANCZOS)
     return im
