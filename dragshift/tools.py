@@ -275,7 +275,7 @@ class CropView(ImageView):
 
 class CropWindow(ToolWindow):
     tool_name = "Crop"
-    RATIOS = [("Free", None), ("Original", "orig"), ("1:1", 1.0), ("4:3", 4 / 3), ("3:2", 1.5),
+    RATIOS = [("Free", None), ("Original", "orig"), ("1:1", 1.0), ("4:3", 4 / 3), ("3:2", 1.5), ("2:3", 2 / 3),
               ("16:9", 16 / 9), ("9:16", 9 / 16), ("4:5", 0.8)]
 
     def __init__(self, path, notify):

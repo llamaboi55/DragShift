@@ -2,8 +2,11 @@
 output paths written next to the source."""
 from __future__ import annotations
 
+import csv
 import html
 import io
+import json
+import re
 import sys
 from pathlib import Path
 
@@ -27,6 +30,7 @@ IMAGE_TARGETS = ["PNG", "JPG", "WEBP", "HEIC", "TIFF", "AVIF", "BMP", "PDF", "IC
 PDF_TARGETS = ["JPG", "PNG", "DOCX", "TXT"]
 DOCX_TARGETS = ["PDF", "TXT"]
 TEXT_TARGETS = ["PDF", "DOCX"]
+CSV_TARGETS = ["JSON", "YAML"]
 
 PIL_FORMAT = {"PNG": "PNG", "JPG": "JPEG", "WEBP": "WEBP", "HEIC": "HEIF", "TIFF": "TIFF",
               "AVIF": "AVIF", "BMP": "BMP", "PDF": "PDF", "ICO": "ICO", "GIF": "GIF"}
@@ -344,7 +348,9 @@ def docx_to_pdf(src: str | Path) -> list[Path]:
 # ---------------------------------------------------------------- text
 def read_text(src: str | Path) -> str:
     raw = Path(src).read_bytes()
-    for enc in ("utf-8-sig", "utf-16", "cp1252", "latin-1"):
+    # UTF-16 only with its marker: almost any file of even length "decodes" as UTF-16, into gibberish.
+    marked = raw[:2] in (b"\xff\xfe", b"\xfe\xff")
+    for enc in ("utf-16",) * marked + ("utf-8-sig", "cp1252", "latin-1"):
         try:
             return raw.decode(enc)
         except UnicodeDecodeError:
@@ -368,6 +374,44 @@ def text_to_docx(src: str | Path) -> list[Path]:
     return [out]
 
 
+def read_csv(src: str | Path) -> list[dict[str, str]]:
+    """Rows as {column: text}. Values stay text, so 00123 and 1.10 are not changed."""
+    text = read_text(src)
+    first = next((ln for ln in text.splitlines() if ln.strip()), "")
+    sep = max(",;\t|", key=first.count)  # Excel writes ; in many countries
+    try:
+        rows = [r for r in csv.reader(io.StringIO(text, newline=""), delimiter=sep) if any(c.strip() for c in r)]
+    except csv.Error as e:
+        raise UserError("This CSV can't be read") from e
+    if not rows:
+        raise UserError("This CSV is empty")
+    head, names = rows[0], []
+    for i in range(max(map(len, rows))):
+        base = name = (head[i].strip() if i < len(head) else "") or f"column {i + 1}"
+        n = 2
+        while name in names:
+            name, n = f"{base} {n}", n + 1
+        names.append(name)
+    return [dict(zip(names, r + [""] * (len(names) - len(r)))) for r in rows[1:]]
+
+
+def csv_to_json(src: str | Path) -> list[Path]:
+    rows = read_csv(src)
+    out = sibling(src, ext=".json")
+    out.write_text(json.dumps(rows, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return [out]
+
+
+def csv_to_yaml(src: str | Path) -> list[Path]:
+    def q(s: str) -> str:  # a JSON string is also a YAML string, except for a few invisible characters
+        return re.sub("[\x7f-\x9f\u2028\u2029\ufeff]", lambda m: f"\\u{ord(m[0]):04x}", json.dumps(s, ensure_ascii=False))
+    rows = read_csv(src)
+    out = sibling(src, ext=".yaml")
+    lines = [f"{'  ' if i else '- '}{q(k)}: {q(v)}" for r in rows for i, (k, v) in enumerate(r.items())]
+    out.write_text("\n".join(lines or ["[]"]) + "\n", encoding="utf-8")
+    return [out]
+
+
 # ---------------------------------------------------------------- dispatch
 def targets_for(cat: str, src_ext: str) -> list[str]:
     src_ext = src_ext.lower().lstrip(".")
@@ -378,6 +422,8 @@ def targets_for(cat: str, src_ext: str) -> list[str]:
         if not HEIF_OK:
             t = [x for x in t if x != "HEIC"]
         return t
+    if src_ext == "csv":
+        return TEXT_TARGETS + CSV_TARGETS
     return {"pdf": PDF_TARGETS, "docx": DOCX_TARGETS, "text": TEXT_TARGETS}.get(cat, [])
 
 
@@ -395,5 +441,7 @@ def convert(src: str | Path, cat: str, target: str) -> list[Path]:
     if cat == "docx":
         return docx_to_pdf(src) if target == "PDF" else docx_to_txt(src)
     if cat == "text":
+        if target in CSV_TARGETS:
+            return csv_to_json(src) if target == "JSON" else csv_to_yaml(src)
         return text_to_pdf(src) if target == "PDF" else text_to_docx(src)
     raise ValueError(f"Can't convert {cat} to {target}")
