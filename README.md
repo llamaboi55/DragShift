@@ -1,8 +1,12 @@
-# DragShift
+# DragShift: free file converter for Windows, Mac and Linux
 
-Convert and edit files on **Windows, Mac and Linux** with a liquid-glass radial menu. Start dragging any file, press **Shift**, and drop it on a slice.
+Start dragging a file, press **Shift**, and drop it on the menu. HEIC to JPG, WebP to PNG, PDF to Word, Word to PDF, images to PDF. It also compresses, resizes, crops, merges and splits.
 
-![DragShift radial menu and Add BG editor](docs/preview.png)
+**[Download for Windows](https://github.com/llamaboi55/DragShift/releases/latest/download/DragShift-Setup.exe)** · **[Mac](#mac)** · **[Linux](https://github.com/llamaboi55/DragShift/releases/latest/download/DragShift-linux-amd64.deb)** · [all files](../../releases/latest)
+
+Free and open source. No account. Your files are converted on your own computer and never uploaded.
+
+![DragShift: the menu that opens when you press Shift while dragging a file](docs/preview.png)
 
 ## Download
 
@@ -11,6 +15,7 @@ From the [latest release](../../releases/latest):
 - **DragShift-Setup.exe** (recommended): installs for your user only, so no admin rights are needed. It adds a Start menu entry, an option to start with Windows, a right-click **DragShift…** entry and a **Send to → DragShift** entry. It uninstalls cleanly from Settings → Apps.
 - **DragShift.exe**: a portable version you can run from anywhere.
 
+<a name="mac"></a>
 **Mac (easiest, no security warning):** paste this into Terminal:
 
 ```bash
