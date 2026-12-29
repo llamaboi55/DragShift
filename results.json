@@ -1,0 +1,135 @@
+[
+ {
+  "name": "JPG \u2192 PNG",
+  "where": "thunar (xfwm4, no compositor)",
+  "status": "PASS",
+  "detail": "D-Photo.png \u00b7 2400\u00d71600",
+  "seconds": 9.6
+ },
+ {
+  "name": "JPG \u2192 WEBP",
+  "where": "thunar (xfwm4, no compositor)",
+  "status": "PASS",
+  "detail": "D-Photo.webp \u00b7 2400\u00d71600",
+  "seconds": 9.0
+ },
+ {
+  "name": "JPG \u2192 HEIC",
+  "where": "thunar (xfwm4, no compositor)",
+  "status": "PASS",
+  "detail": "D-Photo.heic \u00b7 2400\u00d71600",
+  "seconds": 9.8
+ },
+ {
+  "name": "JPG \u2192 PDF",
+  "where": "thunar (xfwm4, no compositor)",
+  "status": "PASS",
+  "detail": "D-Photo.pdf \u00b7 1 page(s)",
+  "seconds": 8.7
+ },
+ {
+  "name": "PNG \u2192 JPG",
+  "where": "thunar (xfwm4, no compositor)",
+  "status": "PASS",
+  "detail": "D-Graphic.jpg \u00b7 800\u00d7533",
+  "seconds": 8.7
+ },
+ {
+  "name": "PDF \u2192 JPG (3 pages)",
+  "where": "thunar (xfwm4, no compositor)",
+  "status": "PASS",
+  "detail": "3 \u00d7 .jpg",
+  "seconds": 9.8
+ },
+ {
+  "name": "PDF \u2192 TXT",
+  "where": "thunar (xfwm4, no compositor)",
+  "status": "PASS",
+  "detail": "D-Report.txt",
+  "seconds": 8.7
+ },
+ {
+  "name": "DOCX \u2192 PDF",
+  "where": "thunar (xfwm4, no compositor)",
+  "status": "PASS",
+  "detail": "D-Letter.pdf \u00b7 1 page(s)",
+  "seconds": 8.7
+ },
+ {
+  "name": "TXT \u2192 PDF",
+  "where": "thunar (xfwm4, no compositor)",
+  "status": "PASS",
+  "detail": "D-Notes.pdf \u00b7 1 page(s)",
+  "seconds": 8.7
+ },
+ {
+  "name": "PDF Split",
+  "where": "thunar (xfwm4, no compositor)",
+  "status": "PASS",
+  "detail": "3 PDFs",
+  "seconds": 9.6
+ },
+ {
+  "name": "PDF Rotate",
+  "where": "thunar (xfwm4, no compositor)",
+  "status": "PASS",
+  "detail": "all pages at 90\u00b0",
+  "seconds": 9.6
+ },
+ {
+  "name": "PDF Compress",
+  "where": "thunar (xfwm4, no compositor)",
+  "status": "PASS",
+  "detail": "224 KB \u2192 106 KB",
+  "seconds": 9.8
+ },
+ {
+  "name": "Merge 2 PDFs",
+  "where": "thunar (xfwm4, no compositor)",
+  "status": "PASS",
+  "detail": "5 pages",
+  "seconds": 10.6
+ },
+ {
+  "name": "Compress (window, Enter)",
+  "where": "thunar (xfwm4, no compositor)",
+  "status": "PASS",
+  "detail": "354 KB \u2192 112 KB \u00b7 69% smaller",
+  "seconds": 12.4
+ },
+ {
+  "name": "Resize 50% (window, Enter)",
+  "where": "thunar (xfwm4, no compositor)",
+  "status": "PASS",
+  "detail": "2400\u00d71600 \u2192 1200\u00d7800",
+  "seconds": 12.4
+ },
+ {
+  "name": "Add BG (window, Enter)",
+  "where": "thunar (xfwm4, no compositor)",
+  "status": "PASS",
+  "detail": "800\u00d7533 \u2192 992\u00d7725",
+  "seconds": 13.4
+ },
+ {
+  "name": "Metadata: remove all (Enter)",
+  "where": "thunar (xfwm4, no compositor)",
+  "status": "PASS",
+  "detail": "0 metadata fields left",
+  "seconds": 12.4
+ },
+ {
+  "name": "PDF Protect (password)",
+  "where": "thunar (xfwm4, no compositor)",
+  "status": "PASS",
+  "detail": "AES-256, password works",
+  "seconds": 12.3
+ },
+ {
+  "name": "Open With \u2192 AVIF (click)",
+  "where": "thunar",
+  "status": "PASS",
+  "detail": "D-Photo.avif \u00b7 2400\u00d71600",
+  "seconds": 8.1
+ }
+]

@@ -1,0 +1,8 @@
+This plugin does not support raise()
+exit code 0
+
+==== DragShift 1.1.1 started 2026-12-29 16:22:10 ====
+PIL/Image.py:1134: UserWarning: Palette images with Transparency expressed in bytes should be converted to RGBA images
+font 'Noto Sans': 169 inked samples
+font 'Noto Sans': 169 inked samples
+SELFTEST OK

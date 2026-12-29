@@ -1,0 +1,21 @@
+[   0.00] display :99 screen (1280, 800) cmd ['dragshift']
+[  16.33] PASS JPG → PNG                        9.6s  D-Photo.png · 2400×1600
+[  25.90] PASS JPG → WEBP                       9.0s  D-Photo.webp · 2400×1600
+[  36.27] PASS JPG → HEIC                       9.8s  D-Photo.heic · 2400×1600
+[  45.56] PASS JPG → PDF                        8.7s  D-Photo.pdf · 1 page(s)
+[  54.85] PASS PNG → JPG                        8.7s  D-Graphic.jpg · 800×533
+[  65.24] PASS PDF → JPG (3 pages)              9.8s  3 × .jpg
+[  74.54] PASS PDF → TXT                        8.7s  D-Report.txt
+[  83.83] PASS DOCX → PDF                       8.7s  D-Letter.pdf · 1 page(s)
+[  93.12] PASS TXT → PDF                        8.7s  D-Notes.pdf · 1 page(s)
+[ 103.28] PASS PDF Split                        9.6s  3 PDFs
+[ 113.45] PASS PDF Rotate                       9.6s  all pages at 90°
+[ 123.86] PASS PDF Compress                     9.8s  224 KB → 106 KB
+[ 135.02] PASS Merge 2 PDFs                    10.6s  5 pages
+[ 148.04] PASS Compress (window, Enter)        12.4s  354 KB → 112 KB · 69% smaller
+[ 161.04] PASS Resize 50% (window, Enter)      12.4s  2400×1600 → 1200×800
+[ 175.06] PASS Add BG (window, Enter)          13.4s  800×533 → 992×725
+[ 188.05] PASS Metadata: remove all (Enter)    12.4s  0 metadata fields left
+[ 200.99] PASS PDF Protect (password)          12.3s  AES-256, password works
+[ 209.68] PASS Open With → AVIF (click)         8.1s  D-Photo.avif · 2400×1600
+[ 209.74] DONE 19/19
